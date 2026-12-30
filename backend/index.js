@@ -42,4 +42,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Pemilihan RT backend jalan di :${PORT}`);
+  if (!fs.existsSync(feDist)) {
+    console.log(`Frontend dist belum ada (${feDist}) — jalankan "npm run build" di frontend`);
+  }
 });
