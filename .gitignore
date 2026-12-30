@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+
+# data & upload runtime — jangan commit (berisi suara, kode, kredensial)
+backend/data/
+backend/uploads/
+backend/server.log*

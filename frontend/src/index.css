@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4f2ef;
+  --color-surface-3: #eae7e2;
+  --color-line: #e5e2dd;
+  --color-green: #000000;
+  --color-green-hi: #1a1a1a;
+  --color-ink: #000000;
+  --color-ink-2: #56534e;
+  --color-ink-3: #6f6b65;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background: #faf9f7;
+  color: #000;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Warm stone wash — sangat tipis */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(100% 60% at 50% 0%, rgba(214,199,178,.28), transparent 65%),
+    radial-gradient(80% 50% at 100% 100%, rgba(214,199,178,.16), transparent 70%);
+  z-index: 0;
+}
+#root { position: relative; z-index: 1; }
+
+input, textarea, select, button { font-family: inherit; }
+input:focus, textarea:focus, select:focus { outline: none; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #dcd8d2; border-radius: 99px; border: 3px solid #faf9f7; }
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  body::before { display: none !important; }
+  .no-print { display: none !important; }
+  #print-sheet, #print-sheet * { visibility: visible; }
+  #print-sheet { position: absolute; inset: 0; width: 100%; }
+  #print-sheet .ticket { border-color: #999 !important; color: #000 !important; background: #fff !important; }
+  #print-sheet .ticket * { color: #000 !important; }
+}
